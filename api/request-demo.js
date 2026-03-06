@@ -19,7 +19,7 @@ function validateBody(body) {
 }
 
 function getCorsHeaders(req) {
-  const origins =['https://www.tapza.ai', 'https://tapza.ai', 'http://localhost:5000'];
+  const origins = process.env.ALLOWED_ORIGINS || 'http://localhost:5000';
   const originList = origins.split(',').map((o) => o.trim()).filter(Boolean);
   const requestOrigin = req.headers?.origin || req.headers?.Origin;
   const allowOrigin = requestOrigin && originList.includes(requestOrigin)
